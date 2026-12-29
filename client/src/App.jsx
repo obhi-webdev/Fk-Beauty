@@ -1,3 +1,4 @@
+import PrivacyPolicy from "./pages/public/PrivacyPolicy";
 import "./styles/media-library.css";
 import "./styles/orders.css";
 import "./styles/public-landing.css";
@@ -24,6 +25,11 @@ export default function App() {
     <BrowserRouter>
       <AuthProvider>
         <Routes>
+
+          <Route
+            path="/:slug/privacy-policy"
+            element={<PrivacyPolicy />}
+          />
 
           <Route
             path="/"

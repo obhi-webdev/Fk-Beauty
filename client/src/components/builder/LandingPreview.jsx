@@ -196,6 +196,16 @@ export default function LandingPreview({
         <footer className="ms-preview-footer">
           {contact.businessName || page.title}
           {contact.phone && <p>{contact.phone}</p>}
+
+          {publicMode && page.slug && (
+            <a
+              className="fk-privacy-footer-link"
+              href={`/${encodeURIComponent(page.slug)}/privacy-policy`}
+            >
+              Privacy Policy
+            </a>
+          )}
+
         </footer>
 
 

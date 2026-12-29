@@ -101,6 +101,18 @@ function PublicLandingPageContent({ slug }) {
     page?.slug === slug ? page : null
   );
 
+  useEffect(() => {
+
+    if (page && window.location.hash === "#privacy-settings") {
+
+      document
+        .getElementById("privacy-settings")
+        ?.scrollIntoView({ block: "center" });
+
+    }
+
+  }, [page]);
+
   if (loading) {
     return (
       <main className="lp-public-state">
@@ -149,11 +161,13 @@ function PublicLandingPageContent({ slug }) {
       />
 
       {tracking.enabled && (
-        <TrackingConsent
-          choice={tracking.choice}
-          onChange={tracking.changeConsent}
-          onManage={tracking.manageConsent}
-        />
+        <div id="privacy-settings">
+          <TrackingConsent
+            choice={tracking.choice}
+            onChange={tracking.changeConsent}
+            onManage={tracking.manageConsent}
+          />
+        </div>
       )}
 
     </main>
