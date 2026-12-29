@@ -2,7 +2,8 @@
 import { useRef } from "react";
 import ProductGallery from "./ProductGallery";
 import ContentSection from "./ContentSection";
-import { ShoppingBag } from "lucide-react";
+import OrderCheckout from "../public/OrderCheckout";
+import { ShoppingBag, ShieldCheck, Truck } from "lucide-react";
 
 function safeBrandLogo(value) {
   try {
@@ -24,6 +25,7 @@ export default function LandingPreview({
   mobile = false,
   publicMode = false,
   checkout = null,
+  onCheckoutStart,
 }) {
   const {
     product,
@@ -39,6 +41,17 @@ export default function LandingPreview({
   const logoUrl = safeBrandLogo(contact?.logoUrl);
 
   function goToOrder() {
+
+    if (publicMode && orderForm.enabled) {
+
+      try {
+        onCheckoutStart?.(1);
+      } catch {
+        // Tracking must not interrupt checkout.
+      }
+
+    }
+
     checkoutRef.current?.scrollIntoView({
       behavior: "smooth",
       block: "start",
@@ -68,6 +81,7 @@ export default function LandingPreview({
         style={{
           "--lp-primary": design.primaryColor,
           "--lp-secondary": design.secondaryColor,
+          "--lp-background": design.backgroundColor,
           background: design.backgroundColor,
           fontFamily: `"${design.fontFamily}", sans-serif`,
         }}
@@ -133,14 +147,23 @@ export default function LandingPreview({
             </div>
 
             {orderForm.enabled && (
-              <button
-                type="button"
-                className="ms-preview-cta"
-                onClick={goToOrder}
-              >
-                <ShoppingBag size={17} />
-                {design.buttonText}
-              </button>
+              <>
+                <button
+                  type="button"
+                  className="ms-preview-cta"
+                  onClick={goToOrder}
+                >
+                  <ShoppingBag size={20} />
+                  {design.buttonText}
+                </button>
+
+                <div className="lp-hero-trust">
+                  <span><ShieldCheck size={19} /> ক্যাশ অন ডেলিভারি</span>
+                  <span><Truck size={19} /> {delivery.freeDelivery
+                    ? "ফ্রি ডেলিভারি"
+                    : "ডেলিভারি চার্জ নিচে দেখুন"}</span>
+                </div>
+              </>
             )}
 
           </div>
@@ -164,77 +187,8 @@ export default function LandingPreview({
           ref={checkoutRef}
         >
           {publicMode ? checkout : orderForm.enabled && (
-          <section
-            id="builder-order-preview"
-            className="ms-preview-order"
-          >
-            <h2>{orderForm.heading}</h2>
-
-            <label>
-              আপনার নাম
-              <input disabled placeholder="সম্পূর্ণ নাম" />
-            </label>
-
-            <label>
-              মোবাইল নম্বর
-              <input disabled placeholder="01XXXXXXXXX" />
-            </label>
-
-            <label>
-              সম্পূর্ণ ঠিকানা
-              <textarea disabled rows={3} />
-            </label>
-
-            {orderForm.allowQuantity && (
-              <label>
-                পরিমাণ
-                <input disabled type="number" value={1} />
-              </label>
-            )}
-
-            <label>
-              ডেলিভারি এলাকা
-              <select disabled>
-                <option>ঢাকার ভিতরে</option>
-                <option>ঢাকার বাইরে</option>
-              </select>
-            </label>
-
-            <div className="ms-preview-summary">
-              <p>প্রোডাক্ট মূল্য: ৳{money(product.salePrice)}</p>
-
-              <p>
-                ডেলিভারি চার্জ: ৳{
-                  money(delivery.freeDelivery
-                    ? 0
-                    : delivery.insideDhaka)
-                }
-              </p>
-
-              <strong>
-                মোট: ৳{
-                  money(
-                    product.salePrice +
-                    (delivery.freeDelivery
-                      ? 0
-                      : delivery.insideDhaka)
-                  )
-                }
-              </strong>
-            </div>
-
-            <button
-              type="button"
-              className="ms-preview-cta"
-              disabled
-            >
-              অর্ডার কনফার্ম করুন
-            </button>
-
-            <small>Preview only — Order submission disabled</small>
-
-          </section>
-        )}
+            <OrderCheckout key={page._id} page={page} previewMode />
+          )}
 
 
         </div>

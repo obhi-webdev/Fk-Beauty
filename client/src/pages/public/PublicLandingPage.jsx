@@ -134,6 +134,7 @@ function PublicLandingPageContent({ slug }) {
         key={page._id}
         page={page}
         publicMode
+        onCheckoutStart={tracking.initiateCheckout}
         checkout={
           page.orderForm.enabled
             ? <OrderCheckout

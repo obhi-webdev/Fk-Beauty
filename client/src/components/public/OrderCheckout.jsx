@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 
 import { publicPages } from "../../services/publicPages";
+import { safeMediaUrl } from "../../utils/safeMediaUrl";
 
 const money = value =>
   Number(value).toLocaleString("bn-BD", {
@@ -20,6 +21,7 @@ export default function OrderCheckout({
   onCheckoutStart,
   onPurchase,
   getOrderTracking,
+  previewMode = false,
 }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -36,6 +38,10 @@ export default function OrderCheckout({
   const submission = useRef(null);
 
   const { product, delivery, orderForm } = page;
+  const FormElement = previewMode ? "div" : "form";
+  const productImage = (product.media || []).find(
+    item => item.type !== "video" && safeMediaUrl(item.url)
+  );
 
   const subtotal = Math.round(
     product.salePrice * 100
@@ -53,7 +59,7 @@ export default function OrderCheckout({
   async function submit(event) {
     event.preventDefault();
 
-    if (lock.current || receipt) return;
+    if (previewMode || lock.current || receipt) return;
 
     lock.current = true;
     setSubmitting(true);
@@ -213,9 +219,10 @@ export default function OrderCheckout({
         ক্যাশ অন ডেলিভারিতে পণ্য অর্ডার করুন।
       </p>
 
-      <form
+      <FormElement
           onSubmit={submit}
           onFocusCapture={() => {
+            if (previewMode) return;
             try {
               onCheckoutStart?.(quantity);
             } catch {
@@ -223,7 +230,9 @@ export default function OrderCheckout({
             }
           }}
         >
-        <fieldset disabled={submitting}>
+        <fieldset disabled={submitting || previewMode}>
+          <div className="lp-checkout-grid">
+          <div className="lp-checkout-fields">
 
           <label>
             আপনার নাম *
@@ -276,7 +285,7 @@ export default function OrderCheckout({
                   setQuantity(Number(e.target.value))}
               >
                 {Array.from(
-                  { length: orderForm.maxQuantity },
+                  { length: previewMode ? 1 : orderForm.maxQuantity },
                   (_, index) => index + 1
                 ).map(value => (
                   <option key={value} value={value}>
@@ -287,7 +296,7 @@ export default function OrderCheckout({
             </label>
           )}
 
-          <div className="lp-delivery-options">
+          <div className="lp-delivery-options" role="group" aria-label="ডেলিভারি এলাকা">
 
             <strong>
               <Truck size={17} />
@@ -338,9 +347,24 @@ export default function OrderCheckout({
             />
           </label>
 
+          </div>
+          <aside className="lp-checkout-sidebar">
           <div className="lp-order-summary">
 
             <h3>অর্ডার সামারি</h3>
+            <div className="lp-summary-product">
+              {productImage && (
+                <img
+                  src={safeMediaUrl(productImage.url)}
+                  alt={productImage.alt || product.name}
+                  loading="lazy"
+                />
+              )}
+              <div>
+                <strong>{product.name || product.headline}</strong>
+                <span>{money(orderForm.allowQuantity ? quantity : 1)} টি</span>
+              </div>
+            </div>
 
             <div>
               <span>প্রোডাক্ট মূল্য</span>
@@ -367,8 +391,8 @@ export default function OrderCheckout({
 
           <button
             className="ms-preview-cta"
-            type="submit"
-            disabled={submitting}
+            type={previewMode ? "button" : "submit"}
+            disabled={submitting || previewMode}
           >
             {submitting ? (
               <LoaderCircle
@@ -384,13 +408,18 @@ export default function OrderCheckout({
               : "অর্ডার কনফার্ম করুন"}
           </button>
 
+          <div className="lp-checkout-trust">
+            <ShieldCheck size={17} />
+            পণ্য হাতে পেয়ে মূল্য পরিশোধ করুন
+          </div>
+          </aside>
+          </div>
         </fieldset>
-      </form>
+      </FormElement>
 
-      <div className="lp-checkout-trust">
-        <ShieldCheck size={17} />
-        Cash on Delivery
-      </div>
+      {previewMode && (
+        <small>Preview only — Order submission disabled</small>
+      )}
 
     </section>
   );

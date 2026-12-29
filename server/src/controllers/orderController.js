@@ -1,5 +1,13 @@
+import {
+  scheduleConversionDelivery,
+} from "../services/conversionDispatch.js";
+
 import mongoose from "mongoose";
 import { enqueuePurchase } from "../services/conversionQueue.js";
+import {
+  getConversionRequestContext,
+} from "../utils/conversionRequest.js";
+
 import {
   randomBytes,
   createHash,
@@ -234,6 +242,7 @@ export async function createOrder(req, res, next) {
     };
 
     let order;
+    let purchaseEvent = null;
 
     const shouldTrack =
       data.tracking?.consent === true &&
@@ -249,12 +258,24 @@ export async function createOrder(req, res, next) {
             { session }
           );
 
-          await enqueuePurchase({
+          const queued = await enqueuePurchase({
             page,
             order: created,
             tracking: data.tracking,
+
+            requestContext:
+              getConversionRequestContext(req),
+
             session,
           });
+
+          purchaseEvent = queued.queued
+            ? {
+                pixelId: page.tracking.metaPixelId,
+                eventName: "Purchase",
+                eventId: queued.eventId,
+              }
+            : null;
 
           order = created;
         });
@@ -265,6 +286,10 @@ export async function createOrder(req, res, next) {
 
     } else {
       order = await Order.create(orderPayload);
+    }
+
+    if (purchaseEvent) {
+      scheduleConversionDelivery(purchaseEvent);
     }
 
     return res.status(201).json({

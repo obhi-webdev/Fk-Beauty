@@ -5,6 +5,7 @@ export default function TrackingConsent({
   onChange,
   onManage,
 }) {
+
   if (choice !== null) {
     return (
       <button
@@ -20,21 +21,15 @@ export default function TrackingConsent({
 
   return (
     <section
-      className="moas-consent-banner"
+      className="moas-consent-compact"
       aria-label="Marketing tracking preferences"
     >
-      <div className="moas-consent-heading">
-        <ShieldCheck size={22} />
-        <strong>আপনার গোপনীয়তা</strong>
-      </div>
-
       <p>
-        বিজ্ঞাপনের কার্যকারিতা পরিমাপ করতে আমরা
-        ঐচ্ছিক মার্কেটিং ট্র্যাকিং ব্যবহার করি।
-        অনুমতি না দিলেও আপনি অর্ডার করতে পারবেন।
+        বিজ্ঞাপনের কার্যকারিতা পরিমাপে ঐচ্ছিক ট্র্যাকিং
+        ব্যবহার করি। অনুমতি না দিলেও অর্ডার করা যাবে।
       </p>
 
-      <div className="moas-consent-actions">
+      <div className="moas-consent-compact-actions">
 
         <button
           type="button"

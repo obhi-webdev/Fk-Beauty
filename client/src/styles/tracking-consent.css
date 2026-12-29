@@ -69,3 +69,59 @@
     padding: 16px;
   }
 }
+
+/* Compact privacy controls */
+
+.moas-consent-compact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 960px;
+  margin: 16px auto 24px;
+  padding: 12px 16px;
+  border-top: 1px solid #e5e7eb;
+  color: #64748b;
+}
+
+.moas-consent-compact p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.moas-consent-compact-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.moas-consent-compact-actions button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #d6dce5;
+  border-radius: 8px;
+  background: #fff;
+  color: #334155;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.moas-consent-compact-actions button:focus-visible {
+  outline: 2px solid #334155;
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .moas-consent-compact {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-inline: 12px;
+  }
+
+  .moas-consent-compact-actions button {
+    flex: 1;
+  }
+}

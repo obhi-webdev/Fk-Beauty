@@ -10,6 +10,7 @@ export async function enqueuePurchase({
   order,
   tracking,
   session = null,
+  requestContext = {},
 }) {
   if (tracking?.consent !== true) {
     return { queued: false };
@@ -46,6 +47,8 @@ export async function enqueuePurchase({
     customer: order.customer,
     fbp: tracking.fbp,
     fbc: tracking.fbc,
+    userAgent: requestContext.userAgent,
+    ipAddress: requestContext.ipAddress,
   });
 
   if (!userData?.ph?.length) {

@@ -408,3 +408,71 @@
     padding: 18px;
   }
 }
+
+/* Editor mobile accessibility optimization */
+
+@media (max-width: 1024px), (pointer: coarse) {
+
+  .ms-builder .ms-builder-settings
+  input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+  .ms-builder .ms-builder-settings textarea,
+  .ms-builder .ms-builder-settings select {
+    font-size: 16px;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 48px;
+    line-height: 1.5;
+  }
+
+  .ms-builder .ms-builder-settings textarea {
+    min-height: 100px;
+  }
+
+  .ms-builder .ms-device-switch button {
+    min-width: 44px;
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+
+  .ms-builder .ms-builder-nav button {
+    min-height: 44px;
+    flex-shrink: 0;
+    touch-action: manipulation;
+  }
+
+  .ms-builder .ms-editor-toggle {
+    min-height: 48px;
+  }
+
+  .ms-builder .ms-builder-header .ms-primary-btn,
+  .ms-builder .ms-builder-header .ms-icon-btn {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+
+}
+
+@media (max-width: 430px) {
+
+  .ms-builder .ms-builder-header {
+    gap: 8px;
+  }
+
+  .ms-builder .ms-builder-title {
+    min-width: 0;
+  }
+
+  .ms-builder .ms-builder-nav {
+    max-width: 100%;
+    overscroll-behavior-x: contain;
+  }
+
+  .ms-builder .ms-builder-settings {
+    min-width: 0;
+  }
+
+  .ms-builder .ms-editor-row {
+    flex-wrap: wrap;
+  }
+
+}

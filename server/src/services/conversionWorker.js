@@ -8,6 +8,37 @@ import {
   sendMetaConversion,
 } from "./metaCapi.js";
 
+const EVENT_CONFIG_KEYS = Object.freeze({
+  PageView: "pageView",
+  ViewContent: "viewContent",
+  InitiateCheckout: "initiateCheckout",
+  Purchase: "purchase",
+});
+
+export function normalizeConversionTarget(target) {
+
+  if (
+    !target ||
+    !/^\d{5,30}$/.test(target.pixelId || "") ||
+    !Object.hasOwn(
+      EVENT_CONFIG_KEYS,
+      target.eventName
+    ) ||
+    typeof target.eventId !== "string" ||
+    target.eventId.length < 1 ||
+    target.eventId.length > 150
+  ) {
+    throw new Error("Invalid conversion target");
+  }
+
+  return {
+    pixelId: target.pixelId,
+    eventName: target.eventName,
+    eventId: target.eventId,
+  };
+
+}
+
 const MAX_ATTEMPTS = 5;
 
 const RETRY_DELAYS = [
@@ -24,13 +55,19 @@ let activeTask = null;
 
 export async function processNextConversion({
   deliver = sendMetaConversion,
+  eventFilter = null,
 } = {}) {
+
+  const target = eventFilter === null
+    ? {}
+    : normalizeConversionTarget(eventFilter);
   const now = new Date();
   const lockId = randomUUID();
 
   // Expired or exhausted events must not be retried.
   await ConversionEvent.updateMany(
     {
+      ...target,
       $and: [
         {
           $or: [
@@ -68,6 +105,7 @@ export async function processNextConversion({
 
   const job = await ConversionEvent.findOneAndUpdate(
     {
+      ...target,
       attempts: { $lt: MAX_ATTEMPTS },
 
       eventTime: {
@@ -155,7 +193,13 @@ export async function processNextConversion({
       page.status !== "published" ||
       page.tracking.metaPixelId !== job.pixelId ||
       !config?.encryptedAccessToken ||
-      config.events?.purchase === false
+      !Object.hasOwn(
+        EVENT_CONFIG_KEYS,
+        job.eventName
+      ) ||
+      config.events?.[
+        EVENT_CONFIG_KEYS[job.eventName]
+      ] === false
     ) {
       await finish("skipped", {
         lastError:
