@@ -1,0 +1,635 @@
+:root {
+  --ms-orange: #f36c21;
+  --ms-dark: #171b24;
+  --ms-muted: #788293;
+  --ms-border: #e6e9ef;
+}
+
+.ms-login-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 44% 56%;
+  background: white;
+}
+
+.ms-login-brand {
+  background:
+    radial-gradient(
+      ellipse at bottom right,
+      #39271e,
+      transparent 65%
+    ),
+    #171b24;
+  color: white;
+  padding: 48px 9%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+}
+
+.ms-brand-top {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.ms-brand-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  background: var(--ms-orange);
+  color: white;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.ms-brand-content {
+  padding: 60px 0;
+}
+
+.ms-brand-tag,
+.ms-login-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--ms-orange);
+}
+
+.ms-brand-content h1 {
+  font-size: clamp(50px, 6vw, 90px);
+  line-height: 1.03;
+  letter-spacing: -4px;
+  margin: 22px 0;
+}
+
+.ms-brand-content h1 span {
+  color: var(--ms-orange);
+}
+
+.ms-brand-content p {
+  color: #aeb5c2;
+  line-height: 1.8;
+  max-width: 360px;
+  font-size: 15px;
+}
+
+.ms-brand-features {
+  display: grid;
+  gap: 19px;
+  margin-top: 36px;
+}
+
+.ms-brand-features > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: #d8dce4;
+}
+
+.ms-brand-features svg {
+  color: #fb923c;
+}
+
+.ms-brand-footer {
+  font-size: 12px;
+  color: #8c95a4;
+}
+
+.ms-login-main {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 70px 32px;
+}
+
+.ms-login-card {
+  width: 100%;
+  max-width: 410px;
+}
+
+.ms-login-card h2 {
+  font-size: 38px;
+  letter-spacing: -1.5px;
+  margin: 14px 0 10px;
+}
+
+.ms-login-subtitle {
+  font-size: 14px;
+  color: var(--ms-muted);
+  margin-bottom: 36px;
+}
+
+.ms-field {
+  margin-bottom: 23px;
+}
+
+.ms-field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.ms-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 0 15px;
+  border: 1px solid var(--ms-border);
+  border-radius: 9px;
+  color: #98a2b3;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.ms-input-wrap:focus-within {
+  border-color: var(--ms-orange);
+  box-shadow: 0 0 0 3px #fff0e6;
+}
+
+.ms-input-wrap input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #172033;
+  font-size: 14px;
+}
+
+.ms-input-wrap input::placeholder {
+  color: #a2aab7;
+}
+
+.ms-password-toggle {
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+  padding: 4px;
+  color: #8792a3;
+}
+
+.ms-login-button {
+  width: 100%;
+  min-height: 54px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--ms-orange);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background .2s;
+}
+
+.ms-login-button:hover {
+  background: #df5812;
+}
+
+.ms-login-button:disabled {
+  opacity: .65;
+}
+
+.ms-security-note {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--ms-muted);
+  margin-top: 24px;
+}
+
+.ms-login-footer {
+  position: absolute;
+  bottom: 24px;
+  font-size: 12px;
+  color: #929bab;
+  text-align: center;
+}
+
+.ms-error {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff1f2;
+  color: #be123c;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.ms-error svg {
+  flex-shrink: 0;
+}
+
+.ms-loading {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--ms-muted);
+}
+
+.ms-spinner {
+  animation: ms-spin .8s linear infinite;
+}
+
+@keyframes ms-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Admin dashboard */
+
+.ms-dashboard {
+  min-height: 100vh;
+  display: flex;
+}
+
+.ms-sidebar {
+  width: 260px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  background: white;
+  border-right: 1px solid var(--ms-border);
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px;
+  z-index: 50;
+}
+
+.ms-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 6px;
+}
+
+.ms-sidebar-brand strong {
+  font-size: 17px;
+}
+
+.ms-sidebar-brand small,
+.ms-admin-profile small,
+.ms-topbar small {
+  display: block;
+  color: var(--ms-muted);
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.ms-nav-heading {
+  color: #9aa3b2;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  padding: 0 14px;
+  margin: 48px 0 14px;
+}
+
+.ms-navigation {
+  display: grid;
+  gap: 6px;
+}
+
+.ms-navigation button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  background: transparent;
+  color: #647084;
+  border-radius: 8px;
+  padding: 13px 14px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ms-navigation button.active {
+  background: #fff0e6;
+  color: #e65e15;
+  font-weight: 600;
+}
+
+.ms-navigation button:disabled {
+  opacity: .65;
+}
+
+.ms-sidebar-bottom {
+  margin-top: auto;
+}
+
+.ms-admin-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid var(--ms-border);
+  padding: 20px 4px;
+}
+
+.ms-admin-profile strong {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.ms-avatar {
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  background: #fff0e6;
+  color: #ea580c;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.ms-logout {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid var(--ms-border);
+  border-radius: 8px;
+  padding: 12px;
+  color: #647084;
+  background: white;
+  font-size: 13px;
+}
+
+.ms-logout:hover {
+  color: #dc2626;
+  background: #fff5f5;
+}
+
+.ms-dashboard-main {
+  margin-left: 260px;
+  flex: 1;
+  min-width: 0;
+}
+
+.ms-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 78px;
+  padding: 16px 30px;
+  border-bottom: 1px solid var(--ms-border);
+  background: white;
+}
+
+.ms-topbar strong {
+  font-size: 16px;
+}
+
+.ms-secure-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #16834b;
+  font-size: 12px;
+}
+
+.ms-dashboard-content {
+  padding: 30px;
+  max-width: 1600px;
+  margin: auto;
+}
+
+.ms-welcome {
+  background: #171b24;
+  color: white;
+  border-radius: 15px;
+  padding: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.ms-welcome span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #fb923c;
+}
+
+.ms-welcome h1 {
+  margin: 12px 0;
+  font-size: clamp(23px, 3vw, 34px);
+  letter-spacing: -1px;
+  overflow-wrap: anywhere;
+}
+
+.ms-welcome p {
+  color: #aeb5c2;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ms-welcome > svg {
+  color: #fb923c;
+  flex-shrink: 0;
+}
+
+.ms-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.ms-stat-card {
+  border: 1px solid var(--ms-border);
+  background: white;
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.ms-stat-card > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #647084;
+  font-size: 13px;
+}
+
+.ms-stat-card svg {
+  color: var(--ms-orange);
+}
+
+.ms-stat-card h2 {
+  font-size: 30px;
+  margin: 20px 0 12px;
+}
+
+.ms-stat-card small {
+  color: var(--ms-muted);
+  font-size: 11px;
+}
+
+.ms-empty-card {
+  margin-top: 24px;
+  padding: 65px 25px;
+  text-align: center;
+  border: 1px solid var(--ms-border);
+  border-radius: 12px;
+  background: white;
+}
+
+.ms-empty-icon {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 20px;
+  background: #fff0e6;
+  border-radius: 16px;
+  color: var(--ms-orange);
+}
+
+.ms-empty-card h2 {
+  font-size: 19px;
+}
+
+.ms-empty-card p {
+  color: var(--ms-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.ms-mobile-menu,
+.ms-mobile-close,
+.ms-mobile-overlay {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .ms-login-page {
+    grid-template-columns: 38% 62%;
+  }
+
+  .ms-brand-content h1 {
+    font-size: 48px;
+    letter-spacing: -2px;
+  }
+
+  .ms-stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .ms-login-page {
+    display: block;
+  }
+
+  .ms-login-brand {
+    min-height: auto;
+    padding: 22px;
+  }
+
+  .ms-brand-content,
+  .ms-brand-footer {
+    display: none;
+  }
+
+  .ms-login-main {
+    min-height: calc(100vh - 89px);
+    padding: 55px 24px 80px;
+  }
+
+  .ms-login-card h2 {
+    font-size: 32px;
+  }
+
+  .ms-sidebar {
+    transform: translateX(-100%);
+    transition: transform .2s ease;
+  }
+
+  .ms-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .ms-mobile-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    border: 0;
+    background: #0006;
+  }
+
+  .ms-mobile-close,
+  .ms-mobile-menu {
+    display: grid;
+    place-items: center;
+    border: 0;
+    background: transparent;
+    color: #647084;
+    padding: 5px;
+  }
+
+  .ms-mobile-close {
+    margin-left: auto;
+  }
+
+  .ms-dashboard-main {
+    margin-left: 0;
+  }
+
+  .ms-topbar {
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 15px;
+  }
+
+  .ms-secure-status {
+    margin-left: auto;
+  }
+
+  .ms-secure-status span {
+    display: none;
+  }
+
+  .ms-dashboard-content {
+    padding: 16px;
+  }
+
+  .ms-welcome {
+    padding: 24px;
+  }
+
+  .ms-welcome > svg {
+    display: none;
+  }
+
+  .ms-stat-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

@@ -1,0 +1,71 @@
+.moas-consent-banner {
+  box-sizing: border-box;
+  width: min(100%, 780px);
+  margin: 16px auto;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  color: #172033;
+  font-family: "Hind Siliguri", sans-serif;
+  box-shadow: 0 4px 18px #00000008;
+}
+
+.moas-consent-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+}
+
+.moas-consent-banner p {
+  margin: 12px 0 16px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #64748b;
+}
+
+.moas-consent-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.moas-consent-actions button {
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #fff;
+  color: #172033;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.moas-consent-actions button:hover {
+  background: #f1f5f9;
+}
+
+.moas-consent-manage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 14px auto;
+  padding: 9px 14px;
+  border: 0;
+  background: transparent;
+  color: #64748b;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .moas-consent-banner {
+    width: calc(100% - 24px);
+    padding: 16px;
+  }
+}

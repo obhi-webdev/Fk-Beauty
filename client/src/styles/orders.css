@@ -1,0 +1,404 @@
+.mo-orders {
+  color: #172033;
+  min-width: 0;
+}
+
+.mo-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.mo-heading h1 {
+  font-size: 27px;
+  margin: 0 0 7px;
+}
+
+.mo-heading p {
+  color: #788293;
+  font-size: 13px;
+  margin: 0;
+}
+
+.mo-actions {
+  display: flex;
+  gap: 9px;
+}
+
+.mo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 13px;
+  background: white;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mo-btn:hover {
+  border-color: #ea580c;
+}
+
+.mo-btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.mo-primary {
+  color: white;
+  background: #ea580c;
+  border-color: #ea580c;
+}
+
+.mo-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.mo-stat {
+  background: white;
+  border: 1px solid #e6e9ef;
+  border-radius: 11px;
+  padding: 19px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.mo-stat span {
+  display: block;
+  font-size: 12px;
+  color: #788293;
+}
+
+.mo-stat strong {
+  display: block;
+  margin-top: 9px;
+  font-size: 25px;
+  overflow-wrap: anywhere;
+}
+
+.mo-stat-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #fff0e6;
+  color: #ea580c;
+  border-radius: 10px;
+}
+
+.mo-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.mo-search {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 220px;
+  gap: 9px;
+  padding: 0 12px;
+  background: white;
+  border: 1px solid #e6e9ef;
+  border-radius: 8px;
+  color: #94a3b8;
+}
+
+.mo-search input {
+  border: 0;
+  background: transparent;
+  outline: none;
+  padding: 12px 0;
+  width: 100%;
+  font-size: 13px;
+}
+
+.mo-filters select,
+.mo-modal select {
+  border: 1px solid #e6e9ef;
+  border-radius: 8px;
+  padding: 11px;
+  background: white;
+  color: #475569;
+  font-size: 13px;
+  max-width: 100%;
+  text-transform: capitalize;
+}
+
+.mo-table-card {
+  border: 1px solid #e6e9ef;
+  background: white;
+  border-radius: 11px;
+  overflow: hidden;
+}
+
+.mo-table-scroll {
+  overflow-x: auto;
+}
+
+.mo-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 850px;
+}
+
+.mo-table th {
+  padding: 15px;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mo-table td {
+  padding: 17px 15px;
+  border-top: 1px solid #eef0f3;
+  font-size: 12px;
+}
+
+.mo-table td strong {
+  display: block;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.mo-table td small {
+  display: block;
+  color: #788293;
+  font-size: 11px;
+  margin-top: 6px;
+}
+
+.mo-status {
+  display: inline-block;
+  border-radius: 5px;
+  padding: 5px 8px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.mo-status-pending,
+.mo-status-unpaid {
+  background: #fff7ed;
+  color: #b45309;
+}
+
+.mo-status-confirmed,
+.mo-status-processing,
+.mo-status-shipped {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.mo-status-delivered,
+.mo-status-paid {
+  background: #ecfdf5;
+  color: #15803d;
+}
+
+.mo-status-cancelled,
+.mo-status-returned,
+.mo-status-refunded {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.mo-empty {
+  min-height: 270px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  color: #94a3b8;
+  padding: 25px;
+}
+
+.mo-empty h3 {
+  color: #475569;
+  font-size: 17px;
+  margin: 15px 0 0;
+}
+
+.mo-empty p {
+  font-size: 13px;
+}
+
+.mo-pagination,
+.mo-pagination > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mo-pagination {
+  padding: 16px;
+  justify-content: space-between;
+  border-top: 1px solid #e6e9ef;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.mo-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: #17203366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.mo-modal {
+  width: min(100%, 550px);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 25px;
+  background: white;
+  border-radius: 14px;
+}
+
+.mo-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.mo-modal-header h2 {
+  font-size: 20px;
+  margin: 0 0 6px;
+}
+
+.mo-modal-header small {
+  color: #788293;
+  overflow-wrap: anywhere;
+}
+
+.mo-detail-section {
+  border: 1px solid #e6e9ef;
+  border-radius: 9px;
+  padding: 16px;
+  margin-bottom: 14px;
+  overflow-wrap: anywhere;
+}
+
+.mo-detail-section h3 {
+  font-size: 13px;
+  margin: 0 0 15px;
+}
+
+.mo-detail-section p {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 7px 0;
+  white-space: pre-wrap;
+}
+
+.mo-detail-section label {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 12px;
+}
+
+.mo-summary {
+  background: #f8fafc;
+}
+
+.mo-summary > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  font-size: 13px;
+}
+
+.mo-summary .mo-total {
+  border-top: 1px solid #e2e8f0;
+  color: #ea580c;
+  font-size: 18px;
+}
+
+.mo-save {
+  width: 100%;
+  padding: 13px;
+}
+
+.mo-error,
+.mo-notice {
+  padding: 13px;
+  margin: 12px 0;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+.mo-error {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.mo-notice {
+  background: #ecfdf5;
+  color: #15803d;
+}
+
+@media (max-width: 1200px) {
+  .mo-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .mo-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mo-stat {
+    padding: 13px;
+  }
+
+  .mo-stat strong {
+    font-size: 20px;
+  }
+
+  .mo-stat-icon {
+    display: none;
+  }
+
+  .mo-filters > * {
+    width: 100%;
+  }
+
+  .mo-modal-overlay {
+    padding: 10px;
+  }
+
+  .mo-modal {
+    padding: 18px;
+  }
+}

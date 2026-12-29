@@ -1,0 +1,285 @@
+.as-security {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  color: #171b24;
+}
+
+.as-intro {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 4px 0 10px;
+}
+
+.as-intro-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  background: #fff1e7;
+  color: #ea580c;
+  border: 1px solid #fed7aa;
+  border-radius: 12px;
+}
+
+.as-intro h3,
+.as-card-heading h3 {
+  margin: 0 0 5px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.as-intro p,
+.as-card-heading p {
+  margin: 0;
+  color: #788293;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.as-card {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #e6e9ef;
+  border-radius: 10px;
+}
+
+.as-card-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 20px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid #edf0f3;
+}
+
+.as-card-heading > svg {
+  color: #ea580c;
+  flex-shrink: 0;
+}
+
+.as-fields {
+  display: grid;
+  gap: 18px;
+}
+
+.as-requirements {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 15px;
+  background: #f8f9fb;
+  border: 1px solid #edf0f3;
+  border-radius: 8px;
+}
+
+.as-requirements strong {
+  color: #344054;
+  font-size: 12px;
+}
+
+.as-requirements > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #667085;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.as-requirements svg {
+  flex-shrink: 0;
+}
+
+.as-requirements .as-valid {
+  color: #15803d;
+}
+
+.as-empty-circle {
+  width: 13px;
+  height: 13px;
+  border: 1px solid #98a2b3;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.as-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 18px;
+  padding: 13px;
+  color: #475467;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.as-info svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.as-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.as-security button:not(.ap-password button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 10px 15px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.as-primary {
+  background: #ea580c;
+  color: #fff;
+}
+
+.as-primary:hover:not(:disabled) {
+  background: #c2410c;
+}
+
+.as-secondary {
+  background: #fff;
+  color: #475467;
+  border-color: #dfe3ea !important;
+}
+
+.as-session {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px;
+  background: #f8fafc;
+  border: 1px solid #e6e9ef;
+  border-radius: 8px;
+}
+
+.as-session > svg {
+  flex-shrink: 0;
+  color: #667085;
+}
+
+.as-session > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.as-session strong {
+  font-size: 13px;
+}
+
+.as-session small {
+  color: #788293;
+  font-size: 11px;
+}
+
+.as-active {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #15803d;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.as-active > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #16a34a;
+}
+
+.as-danger-zone {
+  margin-top: 24px;
+  padding: 18px;
+  background: #fffafa;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+}
+
+.as-danger-zone h4 {
+  margin: 0 0 7px;
+  color: #b91c1c;
+  font-size: 14px;
+}
+
+.as-danger-zone p {
+  margin: 0 0 15px;
+  color: #667085;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.as-danger-outline {
+  color: #b91c1c;
+  background: #fff;
+  border-color: #fecaca !important;
+}
+
+.as-danger {
+  color: #fff;
+  background: #b91c1c;
+}
+
+.as-confirm-revoke {
+  margin-top: 15px;
+}
+
+.as-security button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.as-security button:focus-visible {
+  outline: 2px solid #ea580c;
+  outline-offset: 3px;
+}
+
+.as-footnote {
+  margin: 0;
+  color: #788293;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+@media (max-width: 640px) {
+
+  .as-card {
+    padding: 16px;
+  }
+
+  .as-session {
+    padding: 12px;
+    gap: 9px;
+  }
+
+  .as-actions > button {
+    flex: 1;
+  }
+
+  .as-danger-zone {
+    padding: 13px;
+  }
+
+}

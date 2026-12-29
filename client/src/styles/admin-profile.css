@@ -1,0 +1,294 @@
+.ap-profile {
+  width: 100%;
+  min-width: 0;
+  color: #171b24;
+}
+
+.ap-identity {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 8px 0 24px;
+}
+
+.ap-avatar {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  background: #fff1e7;
+  color: #ea580c;
+  border: 1px solid #fed7aa;
+  border-radius: 50%;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.ap-identity-details {
+  min-width: 0;
+}
+
+.ap-identity-details h3 {
+  margin: 0 0 5px;
+  font-size: 19px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.ap-identity-details p {
+  margin: 0 0 10px;
+  color: #788293;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.ap-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  background: #fff7ed;
+  color: #c2410c;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ap-divider {
+  height: 1px;
+  background: #e6e9ef;
+  margin-bottom: 24px;
+}
+
+.ap-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ap-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ap-field > span,
+.ap-field > label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #344054;
+}
+
+.ap-field input {
+  width: 100%;
+  min-width: 0;
+  height: 43px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid #dfe3ea;
+  border-radius: 7px;
+  outline: none;
+  font: inherit;
+  font-size: 13px;
+  color: #171b24;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.ap-field input:focus {
+  border-color: #f36c21;
+  box-shadow: 0 0 0 3px #fff1e7;
+}
+
+.ap-field input[readonly] {
+  background: #f7f8fa;
+  color: #667085;
+}
+
+.ap-field small {
+  color: #788293;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.ap-full {
+  grid-column: 1 / -1;
+}
+
+.ap-password {
+  position: relative;
+}
+
+.ap-password input {
+  padding-right: 46px;
+}
+
+.ap-password button {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #788293;
+  cursor: pointer;
+}
+
+.ap-notice,
+.ap-error,
+.ap-success {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 15px;
+  border: 1px solid;
+  border-radius: 7px;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.ap-notice svg,
+.ap-error svg,
+.ap-success svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ap-notice {
+  margin-top: 20px;
+  color: #92400e;
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+
+.ap-error {
+  margin-bottom: 20px;
+  color: #b91c1c;
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.ap-success {
+  margin-bottom: 20px;
+  color: #166534;
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.ap-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #e6e9ef;
+}
+
+.ap-footer > span {
+  color: #788293;
+  font-size: 12px;
+}
+
+.ap-footer > .ap-dirty {
+  color: #c2410c;
+  font-weight: 600;
+}
+
+.ap-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.ap-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 16px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ap-reset {
+  background: #fff;
+  color: #475467;
+  border-color: #dfe3ea !important;
+}
+
+.ap-save {
+  background: #ea580c;
+  color: #fff;
+}
+
+.ap-save:hover:not(:disabled) {
+  background: #c2410c;
+}
+
+.ap-profile button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.ap-profile button:focus-visible {
+  outline: 2px solid #ea580c;
+  outline-offset: 3px;
+}
+
+.ap-spin {
+  animation: ap-spin .8s linear infinite;
+}
+
+@keyframes ap-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 640px) {
+
+  .ap-fields {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .ap-avatar {
+    width: 58px;
+    height: 58px;
+    font-size: 21px;
+  }
+
+  .ap-identity {
+    gap: 12px;
+  }
+
+  .ap-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ap-actions button {
+    flex: 1;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ap-field input {
+    transition: none;
+  }
+
+  .ap-spin {
+    animation: none;
+  }
+
+}

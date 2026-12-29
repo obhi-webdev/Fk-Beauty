@@ -1,0 +1,229 @@
+.ms-tracking-panel {
+  margin-top: 24px;
+  padding: 18px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+  color: #171b24;
+  min-width: 0;
+}
+
+.ms-tracking-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.ms-tracking-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  background: #eff6ff;
+  color: #1877f2;
+  border-radius: 10px;
+}
+
+.ms-tracking-header h3 {
+  font-size: 16px;
+  margin: 0 0 4px;
+}
+
+.ms-tracking-header p,
+.ms-tracking-footnote {
+  font-size: 12px;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.ms-tracking-notice {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  margin-bottom: 18px;
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.ms-tracking-notice small {
+  color: #64748b;
+}
+
+.ms-tracking-panel fieldset {
+  display: grid;
+  gap: 17px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.ms-tracking-switch {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.ms-tracking-switch strong,
+.ms-tracking-event strong {
+  display: block;
+  font-size: 13px;
+}
+
+.ms-tracking-switch small,
+.ms-tracking-event small {
+  display: block;
+  margin-top: 4px;
+  color: #788293;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.ms-tracking-panel input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  accent-color: #ea580c;
+  cursor: pointer;
+}
+
+.ms-tracking-field {
+  display: grid;
+  gap: 9px;
+}
+
+.ms-tracking-field > label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ms-tracking-field input:not([type="checkbox"]) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 43px;
+  border: 1px solid #dce1e8;
+  border-radius: 8px;
+  background: #fff;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 12px;
+}
+
+.ms-tracking-token {
+  position: relative;
+  min-width: 0;
+}
+
+.ms-tracking-token input {
+  padding-right: 42px !important;
+}
+
+.ms-tracking-token button {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  background: transparent;
+  border: 0;
+  color: #64748b;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.ms-tracking-security {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #15803d;
+}
+
+.ms-tracking-remove {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 8px;
+  color: #b91c1c;
+  font-size: 12px;
+}
+
+.ms-tracking-events {
+  display: grid;
+  gap: 8px;
+}
+
+.ms-tracking-events h4 {
+  margin: 0 0 6px;
+  font-size: 13px;
+}
+
+.ms-tracking-event {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #e5e7eb;
+  padding: 11px;
+  border-radius: 8px;
+}
+
+.ms-tracking-save {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  background: #ea580c;
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ms-tracking-save:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.ms-tracking-error,
+.ms-tracking-success,
+.ms-tracking-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+
+.ms-tracking-error {
+  color: #b91c1c;
+  background: #fef2f2;
+}
+
+.ms-tracking-success {
+  color: #15803d;
+  background: #f0fdf4;
+}
+
+.ms-tracking-loading {
+  color: #64748b;
+}
+
+.ms-tracking-footnote {
+  margin-top: 14px;
+}
