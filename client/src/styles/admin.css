@@ -633,3 +633,57 @@
     transition-duration: .01ms !important;
   }
 }
+
+/* Admin login touch target optimization */
+
+.ms-login-page .ms-input-wrap {
+  min-height: 54px;
+  cursor: text;
+}
+
+.ms-login-page .ms-input-wrap input {
+  flex: 1 1 0;
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  padding: 0;
+  line-height: 1.5;
+}
+
+.ms-login-page .ms-input-wrap > svg {
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.ms-login-page .ms-password-toggle {
+  flex: 0 0 44px;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 6px;
+  margin-right: -8px;
+  touch-action: manipulation;
+}
+
+.ms-login-page .ms-login-button {
+  min-height: 54px;
+  touch-action: manipulation;
+}
+
+@media (max-width: 1024px), (pointer: coarse) {
+
+  .ms-login-page .ms-input-wrap input {
+    font-size: 16px;
+  }
+
+}
+
+@media (max-width: 360px) {
+
+  .ms-login-page .ms-input-wrap {
+    gap: 8px;
+    padding-inline: 12px;
+  }
+
+}
