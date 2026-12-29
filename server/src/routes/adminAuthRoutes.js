@@ -1,3 +1,4 @@
+import { MongoRateLimitStore } from "../services/mongoRateLimitStore.js";
 import {
   changeAdminPassword,
   revokeAdminSessions,
@@ -21,11 +22,17 @@ import {
 const router = Router();
 
 const loginLimiter = rateLimit({
+  ...(process.env.VERCEL === "1"
+    ? {
+        store: new MongoRateLimitStore("admin-login"),
+        passOnStoreError: false,
+      }
+    : {}),
   windowMs: 15 * 60 * 1000,
   limit: 5,
   standardHeaders: "draft-7",
   legacyHeaders: false,
-  skipSuccessfulRequests: true,
+  skipSuccessfulRequests: process.env.VERCEL !== "1",
   message: {
     success: false,
     message: "Too many login attempts. Try again later.",
@@ -58,11 +65,17 @@ router.post(
 );
 
 const profileLimiter = rateLimit({
+  ...(process.env.VERCEL === "1"
+    ? {
+        store: new MongoRateLimitStore("admin-profile"),
+        passOnStoreError: false,
+      }
+    : {}),
   windowMs: 15 * 60 * 1000,
   limit: 5,
   standardHeaders: "draft-7",
   legacyHeaders: false,
-  skipSuccessfulRequests: true,
+  skipSuccessfulRequests: process.env.VERCEL !== "1",
   message: {
     success: false,
     message: "Too many profile update attempts. Try again later.",
@@ -78,6 +91,12 @@ router.patch(
 );
 
 const securityLimiter = rateLimit({
+  ...(process.env.VERCEL === "1"
+    ? {
+        store: new MongoRateLimitStore("admin-security"),
+        passOnStoreError: false,
+      }
+    : {}),
 
   windowMs: 15 * 60 * 1000,
 
@@ -87,7 +106,7 @@ const securityLimiter = rateLimit({
 
   legacyHeaders: false,
 
-  skipSuccessfulRequests: true,
+  skipSuccessfulRequests: process.env.VERCEL !== "1",
 
   message: {
     success: false,

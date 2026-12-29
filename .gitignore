@@ -21,3 +21,5 @@ blob-report/
 /client/playwright-report/
 /client/test-results/
 /client/blob-report/
+.vercel
+.env*

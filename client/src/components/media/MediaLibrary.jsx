@@ -290,8 +290,12 @@ export default function MediaLibrary({
 
             <span>
               {progress === 100
-                ? "Processing on server..."
-                : `${progress}%`}
+                ? "Upload completed"
+                : progress >= 95
+                  ? "Verifying and registering media..."
+                  : progress < 5
+                    ? "Authorizing secure upload..."
+                    : `Uploading to ImageKit... ${progress}%`}
             </span>
 
           </div>

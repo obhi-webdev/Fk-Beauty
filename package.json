@@ -12,5 +12,8 @@
   },
   "devDependencies": {
     "concurrently": "^10.1.0"
+  },
+  "engines": {
+    "node": "26.x"
   }
 }

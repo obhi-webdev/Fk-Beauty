@@ -1,5 +1,6 @@
+import { MongoRateLimitStore } from "../services/mongoRateLimitStore.js";
 import { createOrder } from "../controllers/orderController.js";
-import rateLimit from "express-rate-limit";
+import { rateLimit } from "express-rate-limit";
 import { Router } from "express";
 
 import {
@@ -12,6 +13,12 @@ router.get("/:slug", getPublicPage);
 
 
 const orderLimiter = rateLimit({
+  ...(process.env.VERCEL === "1"
+    ? {
+        store: new MongoRateLimitStore("public-orders"),
+        passOnStoreError: false,
+      }
+    : {}),
   windowMs: 15 * 60 * 1000,
   limit: 20,
   standardHeaders: "draft-7",

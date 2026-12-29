@@ -71,11 +71,34 @@ export async function loginAdmin(req, res, next) {
       });
     }
 
-    admin.lastLoginAt = new Date();
+    const authenticatedAdmin = await Admin.findOneAndUpdate(
+      {
+        _id: admin._id,
+        email: admin.email,
+        passwordHash: admin.passwordHash,
+        tokenVersion: admin.tokenVersion,
+        isActive: true,
+        role: "superadmin",
+      },
+      {
+        $set: {
+          lastLoginAt: new Date(),
+        },
+      },
+      {
+        returnDocument: "after",
+        runValidators: true,
+      }
+    ).select("+tokenVersion");
 
-    await admin.save();
+    if (!authenticatedAdmin) {
+      return res.status(401).json({
+        success: false,
+        message: "Account changed. Please sign in again.",
+      });
+    }
 
-    const token = createAdminToken(admin);
+    const token = createAdminToken(authenticatedAdmin);
 
     res.cookie(COOKIE_NAME, token, {
       ...cookieOptions(),
@@ -87,7 +110,7 @@ export async function loginAdmin(req, res, next) {
     return res.status(200).json({
       success: true,
       message: "Login successful",
-      admin: publicAdmin(admin),
+      admin: publicAdmin(authenticatedAdmin),
     });
 
   } catch (error) {
@@ -107,7 +130,12 @@ export function getCurrentAdmin(req, res) {
 export async function logoutAdmin(req, res, next) {
   try {
     await Admin.updateOne(
-      { _id: req.admin._id },
+      {
+        _id: req.admin._id,
+        tokenVersion: req.admin.tokenVersion,
+        isActive: true,
+        role: "superadmin",
+      },
       { $inc: { tokenVersion: 1 } }
     );
 
