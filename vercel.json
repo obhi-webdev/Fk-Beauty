@@ -18,5 +18,10 @@
       "source": "/((?!api/|assets/|favicon.svg|icons.svg).*)",
       "destination": "/index.html"
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "hobby-meta-test": false
+    }
+  }
 }
