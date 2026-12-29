@@ -1,0 +1,28 @@
+# Local environment and secrets
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Local backups and runtime files
+.runtime/
+.vercel/
+**/.DS_Store
+**/*.log
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Local build output
+client/dist/
+server/dist/
+
+# Browser testing artifacts
+client/playwright-report/
+client/test-results/
+client/playwright/.auth/
+client/blob-report/
+
+# Test and coverage artifacts
+**/coverage/
