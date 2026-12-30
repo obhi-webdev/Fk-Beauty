@@ -105,9 +105,14 @@ function PublicLandingPageContent({ slug }) {
 
     if (page && window.location.hash === "#privacy-settings") {
 
-      document
-        .getElementById("privacy-settings")
-        ?.scrollIntoView({ block: "center" });
+      const settings =
+        document.getElementById("privacy-settings");
+
+      if (settings?.tagName === "DETAILS") {
+        settings.open = true;
+      }
+
+      settings?.scrollIntoView({ block: "center" });
 
     }
 
@@ -135,6 +140,9 @@ function PublicLandingPageContent({ slug }) {
     );
   }
 
+  const directMode =
+    page.tracking?.trackingMode === "direct_authorized";
+
   return (
     <main
       className="lp-public"
@@ -146,6 +154,24 @@ function PublicLandingPageContent({ slug }) {
         key={page._id}
         page={page}
         publicMode
+        privacySettings={
+          tracking.enabled && directMode ? (
+            <details
+              id="privacy-settings"
+              className="fk-footer-privacy-settings"
+            >
+              <summary>Privacy Settings</summary>
+
+              <div className="fk-footer-privacy-panel">
+                <TrackingConsent
+                  choice={tracking.choice}
+                  onChange={tracking.changeConsent}
+                  onManage={tracking.manageConsent}
+                />
+              </div>
+            </details>
+          ) : null
+        }
         onCheckoutStart={tracking.initiateCheckout}
         checkout={
           page.orderForm.enabled
@@ -160,7 +186,7 @@ function PublicLandingPageContent({ slug }) {
         }
       />
 
-      {tracking.enabled && (
+      {tracking.enabled && !directMode && (
         <div id="privacy-settings">
           <TrackingConsent
             choice={tracking.choice}

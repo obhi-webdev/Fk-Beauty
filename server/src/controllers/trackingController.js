@@ -21,6 +21,11 @@ const settingsSchema = z.object({
 
   removeToken: z.boolean().optional(),
 
+  trackingMode: z.enum([
+    "consent_first",
+    "direct_authorized",
+  ]).default("consent_first"),
+
   testMode: z.boolean().default(false),
 
   testEventCode: z.string()
@@ -43,6 +48,11 @@ function safeConfig(config) {
     hasAccessToken: Boolean(
       config.encryptedAccessToken
     ),
+    trackingMode:
+      config.trackingMode === "direct_authorized"
+        ? "direct_authorized"
+        : "consent_first",
+
     testMode: config.testMode,
     testEventCode: config.testEventCode,
     events: config.events,
@@ -85,6 +95,7 @@ export async function getTrackingConfig(req, res, next) {
             pixelId: page.tracking?.metaPixelId || "",
             capiEnabled: false,
             hasAccessToken: false,
+            trackingMode: "consent_first",
             testMode: false,
             testEventCode: "",
             events: {
@@ -185,6 +196,7 @@ export async function saveTrackingConfig(req, res, next) {
           pixelId: data.pixelId,
           capiEnabled: data.capiEnabled,
           encryptedAccessToken: encryptedToken,
+          trackingMode: data.trackingMode,
           testMode: data.testMode,
           testEventCode: data.testMode
             ? data.testEventCode

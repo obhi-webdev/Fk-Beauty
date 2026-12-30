@@ -120,6 +120,9 @@ function TrackingSettingsContent({
       const payload = {
         pixelId,
         capiEnabled: config.capiEnabled,
+        trackingMode:
+          config.trackingMode || "consent_first",
+
         testMode: config.testMode,
         testEventCode: config.testEventCode,
         events: config.events,
@@ -298,6 +301,36 @@ function TrackingSettingsContent({
             }
           />
         </label>
+
+        <div className="ms-tracking-field">
+
+          <label htmlFor="tracking-mode">
+            Tracking Mode
+          </label>
+
+          <select
+            id="tracking-mode"
+            value={config.trackingMode || "consent_first"}
+            disabled={disabled}
+            onChange={e =>
+              update("trackingMode", e.target.value)
+            }
+          >
+            <option value="consent_first">
+              Consent First
+            </option>
+            <option value="direct_authorized">
+              Direct Tracking (Authorized)
+            </option>
+          </select>
+
+          <small className="ms-tracking-mode-help">
+            {config.trackingMode === "direct_authorized"
+              ? "Compact footer settings. Automatic tracking for authorized visitors."
+              : "Show the visitor consent controls."}
+          </small>
+
+        </div>
 
         {config.testMode && (
           <div className="ms-tracking-field">

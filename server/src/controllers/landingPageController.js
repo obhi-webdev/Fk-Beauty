@@ -528,14 +528,20 @@ export async function getPublicPage(req, res, next) {
 
     let events = defaultEvents;
     let testMode = false;
+    let trackingMode = "consent_first";
 
     if (trackingEnabled) {
       const config = await TrackingConfig.findOne({
         landingPage: page._id,
         pixelId,
-      }).select("events testMode").lean();
+      }).select("events testMode trackingMode").lean();
 
       testMode = Boolean(config?.testMode);
+
+      trackingMode =
+        config?.trackingMode === "direct_authorized"
+          ? "direct_authorized"
+          : "consent_first";
       if (config?.events) {
         events = {
           ...defaultEvents,
@@ -545,6 +551,7 @@ export async function getPublicPage(req, res, next) {
     }
 
     page.tracking = {
+      trackingMode,
       testMode,
       enabled: trackingEnabled,
       metaPixelId: trackingEnabled ? pixelId : "",

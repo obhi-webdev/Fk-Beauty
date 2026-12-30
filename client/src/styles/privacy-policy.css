@@ -99,3 +99,28 @@
     padding: 28px 16px;
   }
 }
+
+.fk-footer-privacy-settings {
+  max-width: 760px;
+  margin: 8px auto 0;
+}
+
+.fk-footer-privacy-settings summary {
+  width: fit-content;
+  margin: 0 auto;
+  padding: 12px 8px;
+  cursor: pointer;
+  color: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.fk-footer-privacy-panel {
+  margin: 12px auto;
+  padding: 12px;
+  background: #fff;
+  color: #182231;
+  border-radius: 10px;
+  text-align: left;
+}

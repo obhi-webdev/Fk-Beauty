@@ -25,6 +25,7 @@ export default function LandingPreview({
   mobile = false,
   publicMode = false,
   checkout = null,
+  privacySettings = null,
   onCheckoutStart,
 }) {
   const {
@@ -205,6 +206,8 @@ export default function LandingPreview({
               Privacy Policy
             </a>
           )}
+
+          {publicMode && privacySettings}
 
         </footer>
 

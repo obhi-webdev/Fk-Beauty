@@ -227,3 +227,21 @@
 .ms-tracking-footnote {
   margin-top: 14px;
 }
+
+#tracking-mode {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #fff;
+  color: #182231;
+}
+
+.ms-tracking-mode-help {
+  display: block;
+  margin-top: 8px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+}

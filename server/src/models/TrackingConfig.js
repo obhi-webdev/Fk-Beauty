@@ -34,6 +34,12 @@ const trackingConfigSchema = new Schema(
       default: "",
     },
 
+    trackingMode: {
+      type: String,
+      enum: ["consent_first", "direct_authorized"],
+      default: "consent_first",
+    },
+
     testMode: {
       type: Boolean,
       default: false,
