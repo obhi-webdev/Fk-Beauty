@@ -3,6 +3,7 @@ import { useRef } from "react";
 import ProductGallery from "./ProductGallery";
 import ContentSection from "./ContentSection";
 import OrderCheckout from "../public/OrderCheckout";
+import ModernStorefront from "./ModernStorefront";
 import { ShoppingBag, ShieldCheck, Truck } from "lucide-react";
 
 function safeBrandLogo(value) {
@@ -69,6 +70,21 @@ export default function LandingPreview({
 
   const money = value =>
     Number(value || 0).toLocaleString("bn-BD");
+
+  if (design.template === "modern") {
+    return (
+      <ModernStorefront
+        page={page}
+        mobile={mobile}
+        publicMode={publicMode}
+        checkout={checkout}
+        privacySettings={privacySettings}
+        checkoutRef={checkoutRef}
+        goToOrder={goToOrder}
+        logoUrl={logoUrl}
+      />
+    );
+  }
 
   return (
     <div className="ms-preview-viewport">
